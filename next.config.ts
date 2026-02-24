@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+  // Dev mode: proxy API calls to the bot
   async rewrites() {
     return [
       {

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { cn } from "@/lib/utils";
-import { postJson } from "@/lib/api";
+import { postJson, ENDPOINTS } from "@/lib/api";
 
 interface PromptList {
   files: string[];
@@ -19,7 +19,7 @@ export function PromptsPanel() {
   const [showNew, setShowNew] = useState(false);
 
   const fetchList = useCallback(async () => {
-    const res = await fetch("/api/prompts");
+    const res = await fetch(`${ENDPOINTS.prompts}`);
     const data = await res.json();
     setPromptList(data);
     if (!selected && data.active) {
@@ -28,7 +28,7 @@ export function PromptsPanel() {
   }, [selected]);
 
   const fetchContent = useCallback(async (name: string) => {
-    const res = await fetch(`/api/prompts/${name}`);
+    const res = await fetch(`${ENDPOINTS.prompts}/${name}`);
     const data = await res.json();
     setContent(data.content || "");
     setEditing(false);
@@ -45,20 +45,20 @@ export function PromptsPanel() {
   const handleSave = async () => {
     if (!selected) return;
     setSaving(true);
-    await postJson(`/api/prompts/${selected}`, { content });
+    await postJson(`${ENDPOINTS.prompts}/${selected}`, { content });
     setSaving(false);
     setEditing(false);
   };
 
   const handleSetActive = async (name: string) => {
-    await postJson("/api/prompts/active", { name });
+    await postJson(`${ENDPOINTS.prompts}/active`, { name });
     await fetchList();
   };
 
   const handleCreateNew = async () => {
     if (!newName) return;
     const finalName = newName.endsWith(".txt") ? newName : `${newName}.txt`;
-    await postJson("/api/prompts/new", { name: finalName, content: "" });
+    await postJson(`${ENDPOINTS.prompts}/new`, { name: finalName, content: "" });
     setShowNew(false);
     setNewName("");
     await fetchList();

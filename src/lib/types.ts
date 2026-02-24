@@ -153,3 +153,18 @@ export interface TradeEntry {
   exit_reason?: string;
   [key: string]: unknown;
 }
+
+export interface BacktestStatus {
+  running: boolean;
+  pid: number | null;
+  lines: number;
+  last_lines: string[];
+  error: string | null;
+  command: string;
+}
+
+export interface BacktestResults {
+  source: "last_run" | "file" | null;
+  data: Record<string, unknown> | null;
+  output?: string[];
+}

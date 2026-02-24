@@ -7,6 +7,7 @@ import { LogsPanel } from "./LogsPanel";
 import { SignalsPanel } from "./SignalsPanel";
 import { TradesPanel } from "./TradesPanel";
 import { PromptsPanel } from "./PromptsPanel";
+import { BacktestPanel } from "./BacktestPanel";
 
 const TABS = [
   "Watchlist",
@@ -56,11 +57,7 @@ export function TabsContainer() {
             Structure panel — coming in Phase 2
           </div>
         )}
-        {active === "Backtest" && (
-          <div className="p-4 text-text-dim text-xs">
-            Backtest runner — coming in Phase 2
-          </div>
-        )}
+        {active === "Backtest" && <BacktestPanel />}
       </div>
     </div>
   );

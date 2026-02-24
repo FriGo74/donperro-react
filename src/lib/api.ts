@@ -24,8 +24,10 @@ export const ENDPOINTS = {
   structure: `${API_BASE}/structure`,
   botSettings: `${API_BASE}/bot-settings`,
   prompts: `${API_BASE}/prompts`,
+  backtestRun: `${API_BASE}/backtest/run`,
   backtestStatus: `${API_BASE}/backtest/status`,
   backtestResults: `${API_BASE}/backtest/results`,
+  backtestApply: `${API_BASE}/backtest/apply`,
 } as const;
 
 export async function sendCommand(
